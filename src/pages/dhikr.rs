@@ -9,6 +9,11 @@ use strum::IntoEnumIterator;
 
 use crate::components::button::Button;
 use crate::components::button::ButtonVariant;
+use crate::components::collapsible::Collapsible;
+use crate::components::collapsible::CollapsibleContent;
+use crate::components::collapsible::CollapsibleItem;
+use crate::components::collapsible::CollapsibleList;
+use crate::components::collapsible::CollapsibleTrigger;
 use crate::components::select::Select;
 use crate::components::select::SelectOption;
 use crate::models::data::DhikrSelection;
@@ -149,10 +154,12 @@ fn DhikrData(count: Signal<i32>, selected_dhikr: Signal<Option<DhikrSelection>>,
     match *selected_dhikr.read() {
         None => rsx! {
             p { class: "text-neutral-400", "Please select dhikr" }
+            h2 { class: "text-lg sm:text-xl font-bold text-white tracking-tight", "{count}" }
             DhikrCounter { count, current_index }
         },
         Some(DhikrSelection::Custom) => rsx! {
             p { class: "text-neutral-600", "Custom Mode" }
+            h2 { class: "text-lg sm:text-xl font-bold text-white tracking-tight", "{count}" }
             DhikrCounter {
                 count,
                 current_index,
@@ -172,9 +179,111 @@ fn DhikrData(count: Signal<i32>, selected_dhikr: Signal<Option<DhikrSelection>>,
 
                 rsx! {
                     div { class: "flex flex-col items-center gap-6 text-center",
-                        span { class: "text-sm text-neutral-400", "{idx + 1} / {total_items}" }
+                        div { class: "w-full flex flex-col items-center justify-between gap-2",
+                            div { class: "w-full rounded-2xl bg-neutral-900/80 border border-neutral-800 p-6 sm:p-8 flex flex-col gap-5 text-center shadow-lg",
+                                div { class: "flex flex-row items-center justify-between gap-2",
+                                    span { class: "px-3 py-1 rounded-full bg-neutral-900 border border-neutral-800 text-xs font-medium text-neutral-400",
+                                        "{idx + 1} / {total_items}"
+                                    }
 
-                        h2 { class: "text-xl font-bold", "{current_item.title}" }
+                                    if let Some(notes) = &current_item.notes {
+                                        if !notes.trim().is_empty() {
+                                            div { class: "rounded-xl bg-amber-950/30 border border-amber-800/40 p-3.5 flex flex-col gap-1",
+                                                h4 { class: "text-xs font-semibold uppercase tracking-wider text-amber-400",
+                                                    "{notes}"
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+
+                                h2 { class: "text-lg sm:text-xl font-bold text-white tracking-tight",
+                                    "{current_item.title}"
+                                }
+
+                                p {
+                                    dir: "rtl",
+                                    lang: "ar",
+                                    class: "text-2xl sm:text-3xl md:text-4xl leading-normal sm:leading-[1.8] font-serif text-neutral-100 text-right sm:text-center py-2",
+                                    "{current_item.arabic}"
+                                }
+
+                                p { class: "text-sm sm:text-base italic text-emerald-400/90 leading-relaxed",
+                                    "{current_item.latin}"
+                                }
+
+                                div { class: "w-full border-t border-neutral-800/80 pt-3 text-left",
+                                    Collapsible {
+                                        class: "w-full max-w-none",
+                                        style: "width: 100%; max-width: 100%;",
+                                        CollapsibleTrigger {
+                                            class: "w-full flex items-center justify-between py-2 px-3 rounded-lg bg-neutral-800/50 hover:bg-neutral-800 text-sm sm:text-sm font-semibold text-neutral-200 transition cursor-pointer",
+                                            style: "width: 100%; max-width: 100%;",
+                                            span { "Detail" }
+                                        }
+                                        CollapsibleList {
+                                            class: "w-full max-w-none",
+                                            style: "width: 100%; max-width: 100%;",
+                                            CollapsibleContent { class: "w-full max-w-none",
+                                                div { class: "w-full mt-3 rounded-xl bg-neutral-950/60 border border-neutral-800/80 p-4 flex flex-col gap-4",
+                                                    div { class: "flex flex-col gap-1",
+                                                        span { class: "text-[11px] font-semibold uppercase tracking-wider text-emerald-400",
+                                                            "Translation"
+                                                        }
+                                                        p { class: "text-xs sm:text-sm text-neutral-200 leading-relaxed",
+                                                            "{current_item.translation}"
+                                                        }
+                                                    }
+
+                                                    if let Some(notes) = &current_item.notes {
+                                                        if !notes.trim().is_empty() {
+                                                            div { class: "rounded-lg bg-amber-950/30 border border-amber-800/40 p-3 flex flex-col gap-1",
+                                                                span { class: "text-[11px] font-semibold uppercase tracking-wider text-amber-400",
+                                                                    "Notes"
+                                                                }
+                                                                p { class: "text-xs sm:text-sm text-amber-100/90 leading-relaxed",
+                                                                    "{notes}"
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+
+                                                    if let Some(benefits) = &current_item.benefits {
+                                                        if !benefits.trim().is_empty() {
+                                                            div { class: "border-t border-neutral-800/80 pt-3 flex flex-col gap-1",
+                                                                span { class: "text-[11px] font-semibold uppercase tracking-wider text-emerald-400",
+                                                                    "Benefits / Fawaid"
+                                                                }
+                                                                p { class: "text-xs sm:text-sm text-neutral-300 leading-relaxed",
+                                                                    "{benefits}"
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+
+                                                    if let Some(source) = &current_item.source {
+                                                        if !source.trim().is_empty() {
+                                                            div { class: "border-t border-neutral-800/80 pt-3 flex flex-col gap-1",
+                                                                span { class: "text-[11px] font-semibold uppercase tracking-wider text-neutral-500",
+                                                                    "Source"
+                                                                }
+                                                                p { class: "text-xs text-neutral-400 italic leading-relaxed",
+                                                                    "{source}"
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+                        h2 { class: "text-lg sm:text-xl font-bold text-white tracking-tight",
+                            "{count}"
+                        }
 
                         DhikrCounter {
                             count,
@@ -184,7 +293,6 @@ fn DhikrData(count: Signal<i32>, selected_dhikr: Signal<Option<DhikrSelection>>,
                         }
                     }
                 }
-
             },  
             Some(Err(err)) => rsx! {
                 p { class: "text-red-400", "{err}" }
@@ -207,9 +315,8 @@ pub fn Dhikr() -> Element {
     });
 
     rsx! {
-        div { class: "w-full max-w-4xl mx-auto px-4 py-8 flex flex-col items-center justify-center text-center gap-5",
-            h1 { class: "text-xl", "Select Dhikr" }
-            h1 { class: "text-xl", "{count.read()}" }
+        div { class: "w-full max-w-2xl mx-auto px-4 py-8 flex flex-col items-center justify-center text-center gap-6",
+            h1 { class: "text-xl", "Dhikr Counter" }
 
             DhikrDropdown { selected_dhikr, current_index }
 
