@@ -1,5 +1,6 @@
 use dioxus::prelude::*;
 
+use crate::models::data::Language;
 use crate::pages::dhikr::Dhikr;
 use crate::pages::dua::Dua;
 use crate::pages::home::Home;
@@ -33,6 +34,8 @@ fn main() {
 
 #[component]
 fn App() -> Element {
+    use_context_provider(|| Signal::new(Language::English));
+
     rsx! {
         document::Link { rel: "icon", href: FAVICON }
         document::Link { rel: "stylesheet", href: MAIN_CSS }

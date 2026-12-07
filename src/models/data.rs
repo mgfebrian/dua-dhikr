@@ -73,9 +73,19 @@ impl DuaVariant {
     }
 }
 
+#[derive(Clone, Copy, PartialEq, strum::EnumCount, strum::EnumIter, strum::Display)]
 pub enum Language {
     English,
     Indonesia,
+}
+
+impl Language {
+    pub const fn stringify(&self) -> &'static str {
+        match self {
+            Language::English => "English",
+            Language::Indonesia => "Bahasa Indonesia",
+        }
+    }
 }
 
 #[derive(Serialize, Deserialize, PartialEq)]

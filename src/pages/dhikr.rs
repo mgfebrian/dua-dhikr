@@ -110,7 +110,7 @@ fn DhikrCounter(count: Signal<i32>, current_index: Signal<usize>, total_items: O
 }
 
 #[component]
-fn DhikrDropdown(selected_dhikr: Signal<Option<DhikrSelection>>, current_index: Signal<usize>) -> Element {
+fn DhikrDropdown(selected_dhikr: Signal<Option<DhikrSelection>>, current_index: Signal<usize>, language: Signal<Language>) -> Element {
     let presets = DhikrVariant::iter().enumerate().map(|(i, variant)| {
         rsx! {
             SelectOption::<DhikrSelection> {
@@ -122,27 +122,47 @@ fn DhikrDropdown(selected_dhikr: Signal<Option<DhikrSelection>>, current_index: 
         }
     });
 
+    let languages = Language::iter().enumerate().map(|(i, lang)| {
+        rsx! {
+            SelectOption::<Language> { index: i, value: lang, text_value: "{lang.stringify()}", "{lang.stringify()}" }
+        }
+    });
+
     rsx! {
-        Select::<DhikrSelection> {
-            on_value_change: move |val: Option<DhikrSelection>| selected_dhikr.set(val),
-            width: "12rem",
-            {presets}
-            SelectOption::<DhikrSelection> {
-                index: DhikrVariant::COUNT,
-                value: DhikrSelection::Custom,
-                text_value: "Custom",
-                "Custom"
+        div { class: "flex flex-row items-center justify-center",
+            Select::<DhikrSelection> {
+                on_value_change: move |val: Option<DhikrSelection>| selected_dhikr.set(val),
+                width: "12rem",
+                {presets}
+                SelectOption::<DhikrSelection> {
+                    index: DhikrVariant::COUNT,
+                    value: DhikrSelection::Custom,
+                    text_value: "Custom",
+                    "Custom"
+                }
+            }
+            Select::<Language> {
+                on_value_change: move |val: Option<Language>| {
+                    if let Some(selected_language) = val {
+                        language.set(selected_language);
+                    }
+                },
+                width: "12rem",
+                default_value: language(),
+                {languages}
             }
         }
     }
 }
 
 #[component]
-fn DhikrData(count: Signal<i32>, selected_dhikr: Signal<Option<DhikrSelection>>, current_index: Signal<usize>) -> Element {
+fn DhikrData(count: Signal<i32>, selected_dhikr: Signal<Option<DhikrSelection>>, current_index: Signal<usize>, language: Signal<Language>) -> Element {
     let dhikr_data = use_memo(move || {
+        let current_language = *language.read();
+        
         match *selected_dhikr.read() {
             Some(DhikrSelection::Preset(variant)) => {
-                Some(fetch_data(variant, Language::English))
+                Some(fetch_data(variant, current_language))
             },
             Some(DhikrSelection::Custom) | None => {
                 None
@@ -234,19 +254,6 @@ fn DhikrData(count: Signal<i32>, selected_dhikr: Signal<Option<DhikrSelection>>,
                                                         }
                                                     }
 
-                                                    if let Some(notes) = &current_item.notes {
-                                                        if !notes.trim().is_empty() {
-                                                            div { class: "rounded-lg bg-amber-950/30 border border-amber-800/40 p-3 flex flex-col gap-1",
-                                                                span { class: "text-[11px] font-semibold uppercase tracking-wider text-amber-400",
-                                                                    "Notes"
-                                                                }
-                                                                p { class: "text-xs sm:text-sm text-amber-100/90 leading-relaxed",
-                                                                    "{notes}"
-                                                                }
-                                                            }
-                                                        }
-                                                    }
-
                                                     if let Some(benefits) = &current_item.benefits {
                                                         if !benefits.trim().is_empty() {
                                                             div { class: "border-t border-neutral-800/80 pt-3 flex flex-col gap-1",
@@ -306,6 +313,7 @@ pub fn Dhikr() -> Element {
     let mut count = use_signal(|| 0);
     let mut current_index = use_signal(|| 0usize);
     let selected_dhikr = use_signal(|| None::<DhikrSelection>);
+    let mut language = use_context::<Signal<Language>>();
 
     use_effect(move || {
         let _ = selected_dhikr.read();
@@ -317,9 +325,14 @@ pub fn Dhikr() -> Element {
         div { class: "w-full max-w-2xl mx-auto px-4 py-8 flex flex-col items-center justify-center text-center gap-6",
             h1 { class: "text-xl", "Dhikr Counter" }
 
-            DhikrDropdown { selected_dhikr, current_index }
+            DhikrDropdown { selected_dhikr, current_index, language }
 
-            DhikrData { count, selected_dhikr, current_index }
+            DhikrData {
+                count,
+                selected_dhikr,
+                current_index,
+                language,
+            }
         }
     }
 }
