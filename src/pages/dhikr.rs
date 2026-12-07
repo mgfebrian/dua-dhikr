@@ -110,7 +110,7 @@ fn DhikrCounter(count: Signal<i32>, current_index: Signal<usize>, total_items: O
 }
 
 #[component]
-fn DhikrDropdown(selected_dhikr: Signal<Option<DhikrSelection>>, current_index: Signal<usize>, language: Signal<Language>) -> Element {
+fn DhikrDropdown(selected_dhikr: Signal<Option<DhikrSelection>>, language: Signal<Language>) -> Element {
     let presets = DhikrVariant::iter().enumerate().map(|(i, variant)| {
         rsx! {
             SelectOption::<DhikrSelection> {
@@ -325,7 +325,7 @@ pub fn Dhikr() -> Element {
         div { class: "w-full max-w-2xl mx-auto px-4 py-8 flex flex-col items-center justify-center text-center gap-6",
             h1 { class: "text-xl", "Dhikr Counter" }
 
-            DhikrDropdown { selected_dhikr, current_index, language }
+            DhikrDropdown { selected_dhikr, language }
 
             DhikrData {
                 count,
