@@ -7,3 +7,11 @@
 **/*.rs.bk
 
 /.vscode
+/dist
+*.apk
+*.aab
+*.exe
+*.msi
+*.jks
+*.keystore
+*.idsig
