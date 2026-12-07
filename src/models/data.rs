@@ -1,5 +1,3 @@
-use std::{fs::File, io::BufReader};
-
 use serde::{Deserialize, Serialize};
 
 macro_rules! embed_data {
@@ -65,7 +63,7 @@ impl VariantDir for DuaVariant {
 }
 
 impl DuaVariant {
-    fn stringify(&self) -> &'static str {
+    pub const fn stringify(&self) -> &'static str {
         match self {
             DuaVariant::DailyDua => "Daily Dua",
             DuaVariant::SelectedDua => "Selected Dua"
