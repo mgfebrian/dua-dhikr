@@ -116,7 +116,7 @@ pub fn DuaData(selected_dua: Signal<Option<DuaVariant>>, current_index: Signal<u
                                         class: "w-full max-w-none",
                                         style: "width: 100%; max-width: 100%;",
                                         CollapsibleTrigger {
-                                            class: "w-full flex items-center justify-between py-2 px-3 rounded-lg bg-neutral-800/50 hover:bg-neutral-800 text-sm sm:text-sm font-semibold text-neutral-200 transition cursor-pointer",
+                                            class: "w-full flex items-center justify-between py-2 px-3 rounded-lg bg-neutral-800/80 hover:bg-neutral-800 text-sm sm:text-sm font-semibold text-neutral-100 transition cursor-pointer",
                                             style: "width: 100%; max-width: 100%;",
                                             span { "Detail" }
                                         }

@@ -35,6 +35,7 @@ fn DhikrCounter(count: Signal<i32>, current_index: Signal<usize>, total_items: O
                     Plus {
                         size: 32,
                         stroke: "black",
+                        fill: "#000000",
                         style: "width: 2rem; height: 2rem;",
                     }
                 }
@@ -48,6 +49,7 @@ fn DhikrCounter(count: Signal<i32>, current_index: Signal<usize>, total_items: O
                     X {
                         size: 40,
                         stroke: "white",
+                        fill: "#ffffff",
                         style: "width: 1.75rem; height: 1.75rem;",
                     }
                 }
@@ -61,6 +63,7 @@ fn DhikrCounter(count: Signal<i32>, current_index: Signal<usize>, total_items: O
                     Save {
                         size: 40,
                         stroke: "white",
+                        fill: "#ffffff",
                         style: "width: 1.75rem; height: 1.75rem;",
                     }
                 }
@@ -81,6 +84,7 @@ fn DhikrCounter(count: Signal<i32>, current_index: Signal<usize>, total_items: O
                         ArrowLeft {
                             size: 40,
                             stroke: "white",
+                            fill: "#ffffff",
                             style: "width: 1.75rem; height: 1.75rem;",
                         }
                     }
@@ -100,6 +104,7 @@ fn DhikrCounter(count: Signal<i32>, current_index: Signal<usize>, total_items: O
                         ArrowRight {
                             size: 40,
                             stroke: "white",
+                            fill: "#ffffff",
                             style: "width: 1.75rem; height: 1.75rem;",
                         }
                     }
@@ -236,7 +241,7 @@ fn DhikrData(count: Signal<i32>, selected_dhikr: Signal<Option<DhikrSelection>>,
                                         class: "w-full max-w-none",
                                         style: "width: 100%; max-width: 100%;",
                                         CollapsibleTrigger {
-                                            class: "w-full flex items-center justify-between py-2 px-3 rounded-lg bg-neutral-800/50 hover:bg-neutral-800 text-sm sm:text-sm font-semibold text-neutral-200 transition cursor-pointer",
+                                            class: "w-full flex items-center justify-between py-2 px-3 rounded-lg bg-neutral-800/80 hover:bg-neutral-800 text-sm sm:text-sm font-semibold text-neutral-100 transition cursor-pointer",
                                             style: "width: 100%; max-width: 100%;",
                                             span { "Detail" }
                                         }
