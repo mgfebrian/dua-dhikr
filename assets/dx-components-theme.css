@@ -31,8 +31,8 @@ html[data-theme="light"] [class~="dxc-system"] {
 
 @media (prefers-color-scheme: light) {
   :root {
-    --dark: ;
-    --light: initial;
+    --dark: initial;
+    --light: ;
   }
 }
 
