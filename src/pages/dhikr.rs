@@ -313,7 +313,7 @@ pub fn Dhikr() -> Element {
     let mut count = use_signal(|| 0);
     let mut current_index = use_signal(|| 0usize);
     let selected_dhikr = use_signal(|| None::<DhikrSelection>);
-    let mut language = use_context::<Signal<Language>>();
+    let language = use_context::<Signal<Language>>();
 
     use_effect(move || {
         let _ = selected_dhikr.read();
