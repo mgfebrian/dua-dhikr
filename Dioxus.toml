@@ -1,9 +1,15 @@
 [application]
+name = "Dua & Dhikr"
+default_platform = "web"
+out_dir = "dist"
+asset_dir = "assets"
 
 [web.app]
-
-# HTML title tag content
-title = "doa-dhikr"
+title = "Islami Dua & Dhikr"
+base_path = "dua-dhikr"
+width = 480
+height = 820
+resizable = true
 
 # include `assets` in web platform
 [web.resource]
@@ -19,3 +25,15 @@ script = []
 # Javascript code file
 # serve: [dev-server] only
 script = []
+
+[bundle]
+identifier = "com.mgfebrian.duadhikr"
+publisher = "mgfebrian"
+icon = [ 
+    "assets/icons/favicon.png", 
+    "assets/icons/favicon.ico"
+    ]
+
+[bundle.windows]
+icon_path = "assets/icons/favicon.ico"
+webview_install_mode = { DownloadBootstrapper = { silent = true } }
