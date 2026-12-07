@@ -11,7 +11,6 @@ use crate::components::button::Button;
 use crate::components::button::ButtonVariant;
 use crate::components::collapsible::Collapsible;
 use crate::components::collapsible::CollapsibleContent;
-use crate::components::collapsible::CollapsibleItem;
 use crate::components::collapsible::CollapsibleList;
 use crate::components::collapsible::CollapsibleTrigger;
 use crate::components::select::Select;
