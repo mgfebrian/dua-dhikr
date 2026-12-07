@@ -6,7 +6,6 @@ asset_dir = "assets"
 
 [web.app]
 title = "Islami Dua & Dhikr"
-base_path = "dua-dhikr"
 width = 480
 height = 820
 resizable = true
