@@ -23,7 +23,7 @@ pub enum Route {
         Dua {},
 }
 
-const FAVICON: Asset = asset!("/assets/icons/favicon.ico");
+const FAVICON: Asset = asset!("/assets/icons/favicon.png");
 const APPLE_ICON: Asset = asset!("/assets/icons/favicon.png");
 const MANIFEST: Asset = asset!("/assets/icons/site.webmanifest");
 const MAIN_CSS: Asset = asset!("/assets/main.css");
